@@ -401,7 +401,9 @@ int main(int argc, char **argv)
 				fflush(stderr);
 #endif
 			}
-			else if( (udprx == udp2) && (rx.sin_addr.s_addr == host2.sin_addr.s_addr) && !memcmp(&buf[0x14], ref2, 6) && (buf[0x1b] == mod2[0]) ){
+			else if( (udprx == udp2) && (rx.sin_addr.s_addr == host2.sin_addr.s_addr) &&
+			         ((!memcmp(&buf[0x14], ref2, 6) && (buf[0x1b] == mod2[0])) ||
+			          (!memcmp(&buf[0x1c], ref2, 6) && (buf[0x23] == mod2[0]))) ){
 				memcpy(&buf[20], ref1, 6);
 				buf[26] = ' ';
 				buf[27] = mod1[0];
